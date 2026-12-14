@@ -1,0 +1,37 @@
+{
+  "name": "@brajesh31-dev/orbit-loom-ui-thread-notice",
+  "version": "1.0.0",
+  "description": "Send a small carriage to the dock; dismiss the notice to retrieve it.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./styles.css": "./styles.css",
+    "./demo": "./index.html"
+  },
+  "files": [
+    "index.js",
+    "styles.css",
+    "index.html",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "./index.js",
+    "./styles.css"
+  ],
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/Orbit-Loom-UI.git",
+    "directory": "thread-notice"
+  },
+  "keywords": [
+    "orbit-loom-ui",
+    "web-components",
+    "animation",
+    "accessibility",
+    "thread-notice"
+  ]
+}
