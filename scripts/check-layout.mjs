@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {execFileSync} from "node:child_process";
 const cfg=JSON.parse(fs.readFileSync("component-pack-map.json"));
-assert.equal(cfg.components.length,7);
+assert.equal(cfg.components.length,8);
 assert(!fs.existsSync("src"),"Root src is a Pages-generated compatibility route, not canonical source");
-assert.equal(new Set(cfg.components.map(x=>x.tag)).size,7);
+assert.equal(new Set(cfg.components.map(x=>x.tag)).size,8);
 for(const {slug,directory,tag,packageName} of cfg.components){
  assert.equal(directory,slug);assert.equal(slug,tag);assert.match(slug,/^[a-z][a-z-]+$/);
  const base=directory+"/", p=JSON.parse(fs.readFileSync(base+"package.json"));
@@ -21,4 +21,4 @@ for(const {slug,directory,tag,packageName} of cfg.components){
  for(const src of [base+"index.js"])execFileSync(process.execPath,["--check",src],{stdio:"inherit"});
 }
 execFileSync(process.execPath,["--check","orbit-loom.js"],{stdio:"inherit"});
-console.log("Seven independent component trees and the umbrella entry verified.");
+console.log("Eight independent component trees and the umbrella entry verified.");
