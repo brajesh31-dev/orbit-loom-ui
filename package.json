@@ -1,14 +1,15 @@
 {
   "name": "orbit-loom-ui",
-  "version": "1.0.0",
-  "description": "Six constellation-motion web components for semantic browser controls.",
+  "version": "1.1.0",
+  "description": "Seven constellation-motion web components for semantic browser controls.",
   "type": "module",
   "license": "MIT",
   "author": "Brajesh Kumar",
   "main": "./src/orbit-loom.js",
   "exports": {
     ".": "./src/orbit-loom.js",
-    "./styles.css": "./src/orbit-loom.css"
+    "./styles.css": "./src/orbit-loom.css",
+    "./tether": "./src/loom-tether.js"
   },
   "files": [
     "src",
@@ -19,11 +20,12 @@
   ],
   "sideEffects": [
     "./src/orbit-loom.js",
-    "./src/orbit-loom.css"
+    "./src/orbit-loom.css",
+    "./src/loom-tether.js"
   ],
   "scripts": {
     "test": "node --test",
-    "check": "node --check src/orbit-loom.js && npm test",
+    "check": "node --check src/orbit-loom.js && node --check src/loom-tether.js && npm test",
     "test:browser": "bash scripts/check-browser.sh"
   },
   "engines": {
