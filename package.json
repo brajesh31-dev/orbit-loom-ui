@@ -1,32 +1,62 @@
 {
   "name": "orbit-loom-ui",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Seven constellation-motion web components for semantic browser controls.",
   "type": "module",
   "license": "MIT",
   "author": "Brajesh Kumar",
-  "main": "./src/orbit-loom.js",
+  "main": "./orbit-loom.js",
   "exports": {
-    ".": "./src/orbit-loom.js",
-    "./styles.css": "./src/orbit-loom.css",
-    "./tether": "./src/loom-tether.js"
+    ".": "./orbit-loom.js",
+    "./styles.css": "./styles.css",
+    "./tether": "./loom-tether/index.js",
+    "./orbit-switch": "./orbit-switch/index.js",
+    "./orbit-switch/styles.css": "./orbit-switch/styles.css",
+    "./vector-selector": "./vector-selector/index.js",
+    "./vector-selector/styles.css": "./vector-selector/styles.css",
+    "./orbit-meter": "./orbit-meter/index.js",
+    "./orbit-meter/styles.css": "./orbit-meter/styles.css",
+    "./beacon-disclosure": "./beacon-disclosure/index.js",
+    "./beacon-disclosure/styles.css": "./beacon-disclosure/styles.css",
+    "./tether-tabs": "./tether-tabs/index.js",
+    "./tether-tabs/styles.css": "./tether-tabs/styles.css",
+    "./thread-notice": "./thread-notice/index.js",
+    "./thread-notice/styles.css": "./thread-notice/styles.css",
+    "./loom-tether": "./loom-tether/index.js",
+    "./loom-tether/styles.css": "./loom-tether/styles.css"
   },
   "files": [
-    "src",
+    "orbit-loom.js",
+    "styles.css",
+    "component-pack-map.json",
     "docs",
+    "orbit-switch",
+    "vector-selector",
+    "orbit-meter",
+    "beacon-disclosure",
+    "tether-tabs",
+    "thread-notice",
+    "loom-tether",
     "README.md",
     "LICENSE",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "llms.txt",
+    "llm.txt",
+    "SUPPORT.md"
   ],
   "sideEffects": [
-    "./src/orbit-loom.js",
-    "./src/orbit-loom.css",
-    "./src/loom-tether.js"
+    "./orbit-loom.js",
+    "./styles.css",
+    "./*/index.js",
+    "./*/styles.css"
   ],
   "scripts": {
-    "test": "node --test",
-    "check": "node --check src/orbit-loom.js && node --check src/loom-tether.js && npm test",
-    "test:browser": "bash scripts/check-browser.sh"
+    "test": "node --test test/orbit.test.js test/tether.test.js",
+    "check": "node scripts/check-layout.mjs && npm test",
+    "test:browser": "bash scripts/check-browser.sh",
+    "pack:components": "node scripts/pack-components.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
+    "test:components:browser": "node test/components-browser.cjs"
   },
   "engines": {
     "node": ">=20"
