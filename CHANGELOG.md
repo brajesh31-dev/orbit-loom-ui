@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Moved all seven Observatory controls into independent component folders with native module entry, component-only stylesheet, demo, documentation, and scoped npm-format manifest.
+- Preserved the umbrella API and legacy Pages URLs; verified independently installable tarballs with zero cross-registration.
+
 ## 1.2.0
 
 - Rebuilt all seven gallery interactions as layered observatory instruments without changing their existing events or imports.
