@@ -1,0 +1,27 @@
+/* Component-only styles and namespaced theme defaults. */
+:where(:root){--loom-paper:#131928;--loom-line:#4b5780;--loom-text:#f4f1ff;--loom-soft:#b8c7eb;--loom-aqua:#a6f6e4;--loom-lilac:#c6b7ff;--loom-spring:cubic-bezier(.2,.85,.31,1.28)}
+tether-tabs{color-scheme:dark}
+tether-tabs{display:block;color:var(--loom-text);font:500 1rem/1.55 system-ui}
+:where(tether-tabs) [hidden]{display:none!important}
+:where(tether-tabs) :focus-visible{outline:3px solid var(--loom-aqua);outline-offset:4px}
+:where(tether-tabs) button{color:inherit;font:inherit;cursor:pointer;min-height:44px;border:1px solid var(--loom-line);background:var(--loom-paper);border-radius:6px;padding:.5rem .7rem}
+tether-tabs [role=tablist]{display:flex;flex-wrap:wrap;gap:.3rem;padding-bottom:.5rem;border-bottom:1px dashed var(--loom-line)}
+tether-tabs [aria-selected=true]{color:var(--loom-aqua);border-color:var(--loom-aqua);box-shadow:0 4px 0 -2px var(--loom-aqua)}
+tether-tabs [role=tabpanel]{padding:.5rem .2rem;color:var(--loom-soft);animation:panel-enter .35s both}
+tether-tabs [role=tabpanel] p{margin:.4rem 0}
+@media(prefers-reduced-motion:reduce){:where(tether-tabs) *{transition:none!important;animation:none!important}}
+:where(tether-tabs){--loom-alloy:#d5b184;--loom-trim:#7386ac;--loom-brass:#f3c992;--loom-glass:#102a45;--loom-ice:#99fff1}
+:where(tether-tabs) .loom-sr{position:absolute}
+.tab-gimbal{display:block;width:min(100%,224px);height:88px;margin:0 auto .45rem;overflow:visible}
+.gimbal-rail{fill:#162c41;stroke:#8196a7;stroke-width:2}
+.gimbal-cross{fill:none;stroke:#acbdcb;stroke-dasharray:2 5;stroke-width:.8}
+.gimbal-mount>ellipse{fill:#0d1625;stroke:#a68468}
+.gimbal-mount>path{fill:#4b5361;stroke:#c69b6c}
+.gimbal-wire{fill:none;stroke:#8df3e1;stroke-width:2;stroke-linecap:round;transform:translateX(var(--wire-shift,0px)) skewX(var(--wire-tension,0deg));transform-origin:106px 24px;transition:transform .69s cubic-bezier(.24,.86,.29,1.31);filter:drop-shadow(0 0 4px #83efdfb0)}
+.gimbal-lens{transform-origin:106px 41px;transform:translateX(var(--gimbal-shift,0px)) rotate(var(--gimbal-angle,0deg));transition:transform .64s cubic-bezier(.16,.84,.28,1.32)}
+.gimbal-lens ellipse{fill:#776456;stroke:#f1cc98;stroke-width:2.2}
+.gimbal-lens circle{fill:#173c56;stroke:#e1bf94}
+.gimbal-lens circle:last-child{fill:#a6ffe4;stroke:none}
+tether-tabs [aria-selected=true]{color:#ffe1b7;border-color:#e8c494;box-shadow:0 4px 0 -2px #e8c494}
+@media(prefers-reduced-motion:reduce){:where(tether-tabs) *{transition-duration:0s!important;transition-delay:0s!important;animation:none!important}}
+@keyframes panel-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
