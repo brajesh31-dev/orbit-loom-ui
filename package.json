@@ -1,7 +1,7 @@
 {
   "name": "orbit-loom-ui",
   "version": "1.3.0",
-  "description": "Seven constellation-motion web components for semantic browser controls.",
+  "description": "Browser-native constellation-motion observatory instruments.",
   "type": "module",
   "license": "MIT",
   "author": "Brajesh Kumar",
@@ -23,7 +23,9 @@
     "./thread-notice": "./thread-notice/index.js",
     "./thread-notice/styles.css": "./thread-notice/styles.css",
     "./loom-tether": "./loom-tether/index.js",
-    "./loom-tether/styles.css": "./loom-tether/styles.css"
+    "./loom-tether/styles.css": "./loom-tether/styles.css",
+    "./phase-alignment": "./phase-alignment/index.js",
+    "./phase-alignment/styles.css": "./phase-alignment/styles.css"
   },
   "files": [
     "orbit-loom.js",
@@ -37,6 +39,7 @@
     "tether-tabs",
     "thread-notice",
     "loom-tether",
+    "phase-alignment",
     "README.md",
     "LICENSE",
     "CHANGELOG.md",
@@ -51,7 +54,7 @@
     "./*/styles.css"
   ],
   "scripts": {
-    "test": "node --test test/orbit.test.js test/tether.test.js",
+    "test": "node --test test/orbit.test.js test/tether.test.js test/phase.test.js",
     "check": "node scripts/check-layout.mjs && npm test",
     "test:browser": "bash scripts/check-browser.sh",
     "pack:components": "node scripts/pack-components.mjs",
