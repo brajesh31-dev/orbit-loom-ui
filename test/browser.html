@@ -9,13 +9,24 @@ frame.onload=async()=>{
   let button=d.querySelector('[role=switch]'),toggles=0;
   d.querySelector('orbit-switch').addEventListener('loom-toggle',e=>{toggles++;assert(e.detail.checked===(toggles===1),'switch event detail')});
   button.click();assert(button.getAttribute('aria-checked')==='true','switch on');button.click();assert(button.getAttribute('aria-checked')==='false'&&toggles===2,'switch off');
+  assert(d.querySelector('.relay-shutter-a')&&d.querySelector('.relay-window b'),'relay shutters and exposed current are rendered');
+  button.setPointerCapture=()=>{};button.hasPointerCapture=()=>true;button.releasePointerCapture=()=>{};
+  const relayPointer=(kind,x)=>button.dispatchEvent(new w.PointerEvent(kind,{clientX:x,pointerId:12,pointerType:'touch',isPrimary:true,bubbles:true,button:0}));
+  relayPointer('pointerdown',0);relayPointer('pointermove',60);relayPointer('pointercancel',60);
+  assert(button.getAttribute('aria-checked')==='false'&&toggles===2&&!d.querySelector('.orbit-track').hasAttribute('data-held'),'relay cancellation preserves switch and does not emit');
   const radios=d.querySelectorAll('vector-selector input');radios[2].click();assert(radios[2].checked&&!radios[1].checked,'exclusive native radios');
+  assert(d.querySelector('vector-selector').dataset.vector==='outward'&&d.querySelector('.vector-turret').style.getPropertyValue('--bearing')==='34deg','turret bearing follows the radio');
   const range=d.querySelector('orbit-meter input');range.value='81';range.dispatchEvent(new w.Event('input',{bubbles:true}));assert(d.querySelector('orbit-meter output').value==='81%','meter output');
+  range.value='50';range.dispatchEvent(new w.Event('input',{bubbles:true}));assert(d.querySelector('orbit-meter').dataset.transit==='eclipse'&&d.querySelector('orbit-meter').style.getPropertyValue('--transit')==='33.00px','moon inherits the transit position');
   d.querySelector('summary').click();assert(d.querySelector('details').open,'beacon disclosure');
+  assert(d.querySelectorAll('.beacon-blade').length===6,'six iris blade layers');
   const tabs=d.querySelectorAll('[role=tab]');tabs[0].focus();tabs[0].dispatchEvent(new w.KeyboardEvent('keydown',{key:'End',bubbles:true}));assert(tabs[2]===d.activeElement&&tabs[2].getAttribute('aria-selected')==='true','tab End and focus');assert(!d.getElementById(tabs[2].getAttribute('aria-controls')).hidden,'active panel is visible');
+  assert(d.querySelector('tether-tabs').dataset.bearing==='2'&&d.querySelector('.gimbal-lens').style.getPropertyValue('--gimbal-shift')==='51px','gimbal aims toward the active panel');
   const notice=d.querySelector('.notice-trigger');notice.click();assert(d.querySelector('thread-notice [role=status]').textContent==='Thread secured.'&&!d.querySelector('.notice-stack').hidden,'status live region shows correct message');
+  assert(d.querySelector('thread-notice').dataset.dock==='docked','capsule is docked with the notice open');
   d.querySelector('.notice-close').click();assert(d.querySelector('.notice-stack').hidden&&d.activeElement===notice,'dismiss hides notice and returns focus');
 
+  assert(d.querySelector('thread-notice').dataset.dock==='retrieve','dismiss retrieves capsule');
   await w.customElements.whenDefined('loom-tether');
   const tether=d.querySelector('loom-tether'), handle=tether.querySelector('.loom-tether-handle');
   let outcome; tether.addEventListener('loom-tether',event=>{outcome=event.detail;});
@@ -34,6 +45,12 @@ frame.onload=async()=>{
   assert(outcome.outcome==='miss'&&outcome.station==='echo','out-of-range pointer release returns to the active relay');
   pointer('pointerdown',316,206);pointer('pointermove',326,81);pointer('pointerup',326,81);
   assert(outcome.station==='lumen'&&outcome.source==='pointer','pointer release locks the nearby station');
+  await new Promise((resolve,reject)=>{
+    const start=w.performance.now();
+    const check=()=>{if(tether.querySelector('.loom-tether-console').dataset.beat==='confirmed')return resolve();if(w.performance.now()-start>3500)return reject(new Error('relay never confirmed arrival'));w.requestAnimationFrame(check)};
+    check();
+  });
+  assert(tether.querySelector('.loom-tether-packet').getAttribute('d')===tether.querySelector('.loom-tether-line').getAttribute('d'),'confirmation travels along the drawn tether');
   frame.style.width='375px';
   await new Promise(r=>setTimeout(r,100));
   assert(d.documentElement.scrollWidth<=d.documentElement.clientWidth,'375px gallery does not scroll sideways');
@@ -43,7 +60,7 @@ frame.onload=async()=>{
     assert(w.getComputedStyle(tether.querySelector('.loom-tether-pulse circle')).animationName==='none','reduced motion removes relay pulses');
     assert(Math.abs(parseFloat(handle.style.left)-326/440*100)<.001,'reduced motion places relay at its station immediately');
   }
-  document.body.dataset.result='pass';document.querySelector('#result').textContent='PASS: seven component interactions, pointer cancel, keyboard focus and 375px layout.';
+  document.body.dataset.result='pass';document.querySelector('#result').textContent='PASS: seven layered mechanisms, pointer cancel, keyboard focus, arrival and 375px layout.';
  }catch(e){document.body.dataset.result='fail';document.querySelector('#result').textContent=e.message}
 };
 frame.src='../index.html';document.body.append(frame);
