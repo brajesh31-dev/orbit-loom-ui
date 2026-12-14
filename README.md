@@ -15,8 +15,7 @@ A browser-native observatory: turn a bearing, watch a moon cross a dial, and con
 | [Tether Tabs](https://brajesh31-dev.github.io/orbit-loom-ui/tether-tabs/) | Use Left/Right or Home/End on a tab; the gimbal follows the active pane. | `tether-tabs` |
 | [Thread Notice](https://brajesh31-dev.github.io/orbit-loom-ui/thread-notice/) | Send the carriage, then dismiss the persistent status to retrieve it. | `thread-notice` |
 | [Tether Field](https://brajesh31-dev.github.io/orbit-loom-ui/loom-tether/) | Hold the brass carrier, arm a station, and release. A miss returns the carrier to its prior link. | `loom-tether` |
-
-**Next instrument in this checkout:** [Phase Alignment](./phase-alignment/), a dual-bearing gauge with a lock tolerance. Its demo and offline archive are built from this source; it is not part of the v1.3.0 release.
+| [Phase Alignment](https://brajesh31-dev.github.io/orbit-loom-ui/phase-alignment/) | Compare the two bearings, align within tolerance, and lock the reading. New in v1.4.0. | `phase-alignment` |
 
 The scope joins the suffix: `@brajesh31-dev/orbit-loom-ui-orbit-meter` is the independent Orbit Meter package.
 
