@@ -13,16 +13,37 @@ frame.onload=async()=>{
   const range=d.querySelector('orbit-meter input');range.value='81';range.dispatchEvent(new w.Event('input',{bubbles:true}));assert(d.querySelector('orbit-meter output').value==='81%','meter output');
   d.querySelector('summary').click();assert(d.querySelector('details').open,'beacon disclosure');
   const tabs=d.querySelectorAll('[role=tab]');tabs[0].focus();tabs[0].dispatchEvent(new w.KeyboardEvent('keydown',{key:'End',bubbles:true}));assert(tabs[2]===d.activeElement&&tabs[2].getAttribute('aria-selected')==='true','tab End and focus');assert(!d.getElementById(tabs[2].getAttribute('aria-controls')).hidden,'active panel is visible');
-  const notice=d.querySelector('.notice-trigger');notice.click();assert(d.querySelector('[role=status]').textContent==='Thread secured.'&&!d.querySelector('.notice-stack').hidden,'status live region shows correct message');
+  const notice=d.querySelector('.notice-trigger');notice.click();assert(d.querySelector('thread-notice [role=status]').textContent==='Thread secured.'&&!d.querySelector('.notice-stack').hidden,'status live region shows correct message');
   d.querySelector('.notice-close').click();assert(d.querySelector('.notice-stack').hidden&&d.activeElement===notice,'dismiss hides notice and returns focus');
+
+  await w.customElements.whenDefined('loom-tether');
+  const tether=d.querySelector('loom-tether'), handle=tether.querySelector('.loom-tether-handle');
+  let outcome; tether.addEventListener('loom-tether',event=>{outcome=event.detail;});
+  handle.focus();
+  handle.dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));handle.click();
+  assert(outcome.station==='vesper'&&outcome.outcome==='linked','keyboard route links to Vesper');
+  const echo=tether.querySelector('button[aria-label="Link to Echo"]');echo.click();
+  assert(outcome.station==='echo'&&echo.getAttribute('aria-pressed')==='true','direct route button links to Echo');
+  const field=tether.querySelector('.loom-tether-field'), fieldRect=field.getBoundingClientRect();
+  // This DOM harness injects synthetic pointers, so substitute the input device's capture boundary.
+  handle.setPointerCapture=()=>{};handle.hasPointerCapture=()=>true;handle.releasePointerCapture=()=>{};
+  const pointer=(kind,x,y)=>handle.dispatchEvent(new w.PointerEvent(kind,{pointerId:9,pointerType:'touch',isPrimary:true,button:0,bubbles:true,clientX:fieldRect.left+x*fieldRect.width/440,clientY:fieldRect.top+y*fieldRect.height/280}));
+  pointer('pointerdown',316,206);pointer('pointermove',326,81);pointer('pointercancel',326,81);
+  assert(tether.querySelector('.loom-tether-status').textContent.includes('cancelled')&&echo.getAttribute('aria-pressed')==='true','pointer cancellation preserves the previous route');
+  pointer('pointerdown',316,206);pointer('pointermove',12,15);pointer('pointerup',12,15);
+  assert(outcome.outcome==='miss'&&outcome.station==='echo','out-of-range pointer release returns to the active relay');
+  pointer('pointerdown',316,206);pointer('pointermove',326,81);pointer('pointerup',326,81);
+  assert(outcome.station==='lumen'&&outcome.source==='pointer','pointer release locks the nearby station');
   frame.style.width='375px';
   await new Promise(r=>setTimeout(r,100));
   assert(d.documentElement.scrollWidth<=d.documentElement.clientWidth,'375px gallery does not scroll sideways');
   if(new URL(location.href).searchParams.get('motion')==='reduced'){
     assert(w.matchMedia('(prefers-reduced-motion: reduce)').matches,'reduced motion preference enabled');
-    assert(w.getComputedStyle(d.querySelector('.orbit-track i')).transitionDuration==='0s','reduced motion removes switch transition')
+    assert(w.getComputedStyle(d.querySelector('.orbit-track i')).transitionDuration==='0s','reduced motion removes switch transition');
+    assert(w.getComputedStyle(tether.querySelector('.loom-tether-pulse circle')).animationName==='none','reduced motion removes relay pulses');
+    assert(Math.abs(parseFloat(handle.style.left)-326/440*100)<.001,'reduced motion places relay at its station immediately');
   }
-  document.body.dataset.result='pass';document.querySelector('#result').textContent='PASS: six component interactions, keyboard focus and 375px layout.';
+  document.body.dataset.result='pass';document.querySelector('#result').textContent='PASS: seven component interactions, pointer cancel, keyboard focus and 375px layout.';
  }catch(e){document.body.dataset.result='fail';document.querySelector('#result').textContent=e.message}
 };
 frame.src='../index.html';document.body.append(frame);
