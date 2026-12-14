@@ -1,39 +1,53 @@
 # Orbit Loom UI
 
-Seven browser-native Observatory instruments with original graphite, brass, etched glass and constellation motion. Six traditional controls are registered by the compatible umbrella entry; the Tether Field remains an optional entry.
+A browser-native observatory: turn a bearing, watch a moon cross a dial, and connect a carrier to a relay over a spring-loaded cable. Each instrument is an independent custom element with its own authored vector geometry, touch and keyboard input, and reduced-motion behavior. No bundled fonts, stock assets, framework, or runtime dependencies.
 
-## Demo and installation
+[Live observatory](https://brajesh31-dev.github.io/orbit-loom-ui/) · [Stable v1.3.0](https://github.com/brajesh31-dev/orbit-loom-ui/releases/tag/v1.3.0) · [Downloads and checksums](https://brajesh31-dev.github.io/orbit-loom-ui/downloads/components/index.json) · [Installation](docs/distribution.md) · [Architecture](docs/architecture.md)
 
-Visit the [GitHub Pages gallery](https://brajesh31-dev.github.io/Orbit-Loom-UI/), or serve this checkout with `python3 -m http.server 8080`. Each top-level component folder is a complete standalone demo and independent npm-format package with only its own styles and module. It has no runtime dependency on the umbrella or on other controls.
+## Try one instrument
 
-- [Orbit Switch](./orbit-switch/): `@brajesh31-dev/orbit-loom-ui-orbit-switch`
-- [Vector Selector](./vector-selector/): `@brajesh31-dev/orbit-loom-ui-vector-selector`
-- [Orbit Meter](./orbit-meter/): `@brajesh31-dev/orbit-loom-ui-orbit-meter`
-- [Beacon Disclosure](./beacon-disclosure/): `@brajesh31-dev/orbit-loom-ui-beacon-disclosure`
-- [Tether Tabs](./tether-tabs/): `@brajesh31-dev/orbit-loom-ui-tether-tabs`
-- [Thread Notice](./thread-notice/): `@brajesh31-dev/orbit-loom-ui-thread-notice`
-- [Tether Field](./loom-tether/): `@brajesh31-dev/orbit-loom-ui-loom-tether`
+| Standalone instrument | Try this | Package suffix |
+| --- | --- | --- |
+| [Orbit Switch](https://brajesh31-dev.github.io/orbit-loom-ui/orbit-switch/) | Drag the lever across center to expose the current; Space does the same. | `orbit-switch` |
+| [Vector Selector](https://brajesh31-dev.github.io/orbit-loom-ui/vector-selector/) | Move between three bearings and watch the etched chart shift independently. | `vector-selector` |
+| [Orbit Meter](https://brajesh31-dev.github.io/orbit-loom-ui/orbit-meter/) | Scrub around 50% and see the moon overlap the illuminated disk. | `orbit-meter` |
+| [Beacon Disclosure](https://brajesh31-dev.github.io/orbit-loom-ui/beacon-disclosure/) | Open the iris to reveal a note; the moving blades and lamp track the same state. | `beacon-disclosure` |
+| [Tether Tabs](https://brajesh31-dev.github.io/orbit-loom-ui/tether-tabs/) | Use Left/Right or Home/End on a tab; the gimbal follows the active pane. | `tether-tabs` |
+| [Thread Notice](https://brajesh31-dev.github.io/orbit-loom-ui/thread-notice/) | Send the carriage, then dismiss the persistent status to retrieve it. | `thread-notice` |
+| [Tether Field](https://brajesh31-dev.github.io/orbit-loom-ui/loom-tether/) | Hold the brass carrier, arm a station, and release. A miss returns the carrier to its prior link. | `loom-tether` |
 
-### Install one component from a local package
+The scope joins the suffix: `@brajesh31-dev/orbit-loom-ui-orbit-meter` is the independent Orbit Meter package.
 
-Run `npm run pack:components` to generate and verify seven separate tarballs in `component-dist/`. In your application, install only the tarball you need:
+## Use it
 
-```sh
-npm install --offline --ignore-scripts /path/to/brajesh31-dev-orbit-loom-ui-orbit-switch-1.0.0.tgz
+**No package registry:** copy one component directory and serve its two entry files. This example works from a page next to that directory; serve over HTTP.
+
+```html
+<link rel="stylesheet" href="./orbit-meter/styles.css">
+<script type="module" src="./orbit-meter/index.js"></script>
+<orbit-meter label="Sync level" value="42"></orbit-meter>
+<script type="module">
+  document.querySelector("orbit-meter").addEventListener("loom-meter", ({ detail }) => {
+    console.log(detail.value);
+  });
+</script>
 ```
 
-In a bundler, `import "@brajesh31-dev/orbit-loom-ui-orbit-switch"` and import `@brajesh31-dev/orbit-loom-ui-orbit-switch/styles.css`. For unbundled use, serve an individual folder and use its `index.js` and `styles.css`. No CDN, font package, build-time or shared runtime dependency is needed. A local tarball does not imply npmjs.com publication. See [distribution](docs/distribution.md) for routes and verification.
+**Offline tarball or GitHub Packages:** use the [channel-specific steps](docs/distribution.md). The unchanged umbrella entry registers the original six controls; `orbit-loom-ui/tether` is the separate, opt-in Tether Field. You can also import a single umbrella subpath, but that still installs the whole umbrella tarball. GitHub Packages and public npm are not interchangeable.
 
-### Keep using the umbrella
+**Develop locally:**
 
-The original npm exports `orbit-loom-ui`, `orbit-loom-ui/styles.css` and `orbit-loom-ui/tether` retain their behavior. Individual umbrella imports such as `orbit-loom-ui/orbit-switch` are optional, but still install the umbrella. The canonical browser entries are `orbit-loom.js`, `styles.css`, and `loom-tether/index.js`.
+```sh
+python3 -m http.server 8080 --bind 127.0.0.1
+npm run check
+npm run pack:components
+npm run build:pages
+```
 
-## Checks and documentation
+Open `http://localhost:8080/` from the checkout. See [browser checks and release gates](docs/release.md) for Chromium setup. Changes to code, lock behavior, or reduced motion belong in browser regression tests, not only screenshots.
 
-- `npm run check`: source syntax, packaging structure, and unit tests
-- `npm run pack:components`: build checksummed per-component archives and verify each with its own offline install and registry
-- `npm run test:browser`: Observatory gallery browser fixture
-- `npm run test:components:browser`: verify all seven isolated browser routes and compatibility aliases after `npm run build:pages`
-- [Component API](docs/components.md) · [Material mechanics](docs/materials.md) · [Accessibility](docs/accessibility.md) · [Distribution](docs/distribution.md)
+## Reference
 
-MIT © 2026 Brajesh Kumar. Original implementation and vector artwork.
+[Component events](docs/components.md) · [Keyboard, touch and reduced motion](docs/accessibility.md) · [Materials and choreography](docs/materials.md) · [Support](SUPPORT.md) · [Machine-readable documentation index](llms.txt)
+
+MIT © 2026 Brajesh Kumar. The implementation and original geometry are covered by [LICENSE](LICENSE); retain it when distributing a standalone folder or tarball.
