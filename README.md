@@ -18,6 +18,8 @@ Open the [GitHub Pages gallery](https://brajesh31-dev.github.io/Orbit-Loom-UI/) 
 | `tether-tabs` | Linked panels with arrow-key navigation |
 | `thread-notice` | Dismissible status notice with a threaded entrance |
 
+The [observatory material guide](docs/materials.md) explains the mechanisms, pointer cancellation and keyboard equivalents.
+
 ## Use in HTML
 
 Copy `src/` into the app’s static files and add:
