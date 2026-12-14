@@ -1,0 +1,35 @@
+/* Component-only styles and namespaced theme defaults. */
+:where(:root){--loom-paper:#131928;--loom-line:#4b5780;--loom-text:#f4f1ff;--loom-soft:#b8c7eb;--loom-aqua:#a6f6e4;--loom-lilac:#c6b7ff;--loom-spring:cubic-bezier(.2,.85,.31,1.28)}
+beacon-disclosure{color-scheme:dark}
+beacon-disclosure{display:block;color:var(--loom-text);font:500 1rem/1.55 system-ui}
+:where(beacon-disclosure) [hidden]{display:none!important}
+:where(beacon-disclosure) :focus-visible{outline:3px solid var(--loom-aqua);outline-offset:4px}
+beacon-disclosure details{border:1px solid var(--loom-line);background:var(--loom-paper);border-radius:6px}
+beacon-disclosure summary{display:flex;align-items:center;gap:.7rem;min-height:48px;padding:.45rem .65rem;cursor:pointer;list-style:none}
+beacon-disclosure summary::-webkit-details-marker{display:none}
+.beacon-light{width:10px;height:10px;flex:none;border-radius:50%;background:var(--loom-lilac)}
+.beacon-mark{margin-left:auto;font-size:1.3rem;transition:transform 300ms var(--loom-spring)}
+details[open] .beacon-mark{transform:rotate(45deg)}
+details[open] .beacon-light{animation:beacon-pulse .6s ease-out}
+.beacon-body{padding:.4rem .8rem .8rem;border-top:1px dashed var(--loom-line);color:var(--loom-soft);animation:panel-enter .35s both}
+.beacon-body p{margin:.35rem 0}
+@media(prefers-reduced-motion:reduce){:where(beacon-disclosure) *{transition:none!important;animation:none!important}}
+:where(beacon-disclosure){--loom-alloy:#d5b184;--loom-trim:#7386ac;--loom-brass:#f3c992;--loom-glass:#102a45;--loom-ice:#99fff1}
+:where(beacon-disclosure) .loom-sr{position:absolute}
+.beacon-optics{flex:none;width:54px;height:54px}
+.beacon-lens{width:100%;height:100%;display:block;overflow:visible}
+.beacon-housing{fill:#111d33;stroke:#bda37d;stroke-width:2}
+.beacon-glass{fill:#1a2c46;stroke:#62758a;stroke-width:2;transition:fill .3s .12s}
+.beacon-blade{fill:#526783;stroke:#90a4b5;stroke-width:.65;transform-origin:35px 35px;transition:transform .52s cubic-bezier(.34,.64,.17,1),fill .24s}
+.beacon-lens .beacon-light{fill:#7490a8;opacity:.14;transition:opacity .22s .16s}
+.beacon-halo{fill:none;stroke:#95f7e7;stroke-width:1.8;opacity:0}
+.beacon-lens .beacon-glass{filter:drop-shadow(0 0 0 #8ff9ed00)}
+details[open] .beacon-blade{transform:rotate(22deg) translateY(-4px);fill:#687d92}
+details[open] .beacon-lens .beacon-light{fill:#bffff0;opacity:1;animation:none}
+details[open] .beacon-glass{fill:#1c645f;filter:drop-shadow(0 0 8px #8ff9ed80)}
+details[open] .beacon-halo{animation:iris-commit .62s .16s both}
+@media(prefers-reduced-motion:reduce){:where(beacon-disclosure) *{transition-duration:0s!important;transition-delay:0s!important;animation:none!important}
+.beacon-lens .beacon-halo{opacity:.26}}
+@keyframes panel-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes beacon-pulse{from{box-shadow:0 0 0 0 #c6b7ffaa}to{box-shadow:0 0 0 15px #c6b7ff00}}
+@keyframes iris-commit{0%{opacity:0;stroke-dasharray:1 200}34%{opacity:.88}100%{opacity:.26;stroke-dasharray:150 200}}
