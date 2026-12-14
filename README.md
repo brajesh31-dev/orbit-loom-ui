@@ -1,8 +1,14 @@
 # Orbit Loom UI
 
+![A brass and teal observatory dial with paired bearings](docs/orbit-banner.svg)
+
+[![Live observatory](https://img.shields.io/badge/Demo-Live%20observatory-237a83)](https://brajesh31-dev.github.io/orbit-loom-ui/) [![GitHub Release v1.4.0](https://img.shields.io/badge/Release-v1.4.0-64455e)](https://github.com/brajesh31-dev/orbit-loom-ui/releases/tag/v1.4.0) [![GitHub Packages](https://img.shields.io/badge/GitHub%20Packages-8%20standalone-233e5d)](https://github.com/brajesh31-dev/orbit-loom-ui/packages) [![MIT license](https://img.shields.io/badge/License-MIT-95684c)](LICENSE)
+
+**Web Components · Motion design · Custom elements · Reduced motion**
+
 A browser-native observatory: turn a bearing, watch a moon cross a dial, and connect a carrier to a relay over a spring-loaded cable. Each instrument is an independent custom element with its own authored vector geometry, touch and keyboard input, and reduced-motion behavior. No bundled fonts, stock assets, framework, or runtime dependencies.
 
-[Live observatory](https://brajesh31-dev.github.io/orbit-loom-ui/) · [Stable v1.3.0](https://github.com/brajesh31-dev/orbit-loom-ui/releases/tag/v1.3.0) · [Downloads and checksums](https://brajesh31-dev.github.io/orbit-loom-ui/downloads/components/index.json) · [Installation](docs/distribution.md) · [Architecture](docs/architecture.md)
+[Live observatory](https://brajesh31-dev.github.io/orbit-loom-ui/) · [Stable v1.4.0](https://github.com/brajesh31-dev/orbit-loom-ui/releases/tag/v1.4.0) · [Downloads and checksums](https://brajesh31-dev.github.io/orbit-loom-ui/downloads/components/index.json) · [Installation](docs/distribution.md) · [Architecture](docs/architecture.md)
 
 ## Try one instrument
 
