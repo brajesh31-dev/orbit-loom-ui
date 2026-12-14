@@ -1,0 +1,37 @@
+{
+  "name": "@brajesh31-dev/orbit-loom-ui-orbit-meter",
+  "version": "1.0.0",
+  "description": "Watch the moon cross a luminous disk while the ring tracks its precise value.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./styles.css": "./styles.css",
+    "./demo": "./index.html"
+  },
+  "files": [
+    "index.js",
+    "styles.css",
+    "index.html",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "./index.js",
+    "./styles.css"
+  ],
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/Orbit-Loom-UI.git",
+    "directory": "orbit-meter"
+  },
+  "keywords": [
+    "orbit-loom-ui",
+    "web-components",
+    "animation",
+    "accessibility",
+    "orbit-meter"
+  ]
+}
