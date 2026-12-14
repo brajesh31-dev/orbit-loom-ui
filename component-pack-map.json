@@ -42,6 +42,12 @@
       "directory": "loom-tether",
       "packageName": "@brajesh31-dev/orbit-loom-ui-loom-tether",
       "tag": "loom-tether"
+    },
+    {
+      "slug": "phase-alignment",
+      "directory": "phase-alignment",
+      "packageName": "@brajesh31-dev/orbit-loom-ui-phase-alignment",
+      "tag": "phase-alignment"
     }
   ]
 }
