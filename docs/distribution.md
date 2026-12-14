@@ -1,21 +1,47 @@
-# Folder, package, and compatibility map
+# Install and verify Orbit Loom UI
 
-Each component's folder is the canonical source. A component folder contains only its own implementation, styles and demo. `component-pack-map.json` lists the seven scoped local package names and their single custom-element tags. Validated tarballs are written to `component-dist/` by `npm run pack:components`; do not commit that generated directory.
+Each top-level component directory is canonical and contains its own module, stylesheet, demo, manifest, README and MIT notice. It intentionally has no dependency on another control or on the umbrella.
 
-| Deliverable | Meaning |
+| Delivery | Where to get it | What you install |
+| --- | --- | --- |
+| Standalone files | [Gallery](https://brajesh31-dev.github.io/orbit-loom-ui/) and the component directory | One module and its stylesheet; the adjacent HTML is a demo |
+| Independent npm-format archives | [Pages download manifest](https://brajesh31-dev.github.io/orbit-loom-ui/downloads/components/index.json) and [checksum list](https://brajesh31-dev.github.io/orbit-loom-ui/downloads/components/SHA256SUMS) | Exactly the scoped component you select |
+| Umbrella GitHub Release | [v1.3.0 assets](https://github.com/brajesh31-dev/orbit-loom-ui/releases/tag/v1.3.0) | The unscoped `orbit-loom-ui` archive containing the original suite and subpaths |
+| GitHub Packages | [Umbrella package](https://github.com/users/brajesh31-dev/packages/npm/package/orbit-loom-ui) and scoped independent packages | Published versions via authenticated GitHub npm registry |
+| Public npm and npm-backed CDNs | Not asserted here | A GitHub release, GitHub Package, or offline archive is not npmjs.com publication |
+
+## Option A · local or downloaded archive
+
+To build fresh archives from a checkout run `npm run pack:components`. Each archive is packed, installed in an isolated consumer, and tested for exactly one custom element registration. It writes `component-dist/index.json` and `component-dist/SHA256SUMS`. On Pages the same generated inventory is under `downloads/components/`.
+
+Put your downloaded archive and checksum list in one directory. For example:
+
+```sh
+grep 'brajesh31-dev-orbit-loom-ui-orbit-meter-1.0.0.tgz$' SHA256SUMS | sha256sum --check -
+npm install --offline --ignore-scripts ./brajesh31-dev-orbit-loom-ui-orbit-meter-1.0.0.tgz
+```
+
+Check that the exact requested filename reports `OK` before installing. Import `@brajesh31-dev/orbit-loom-ui-orbit-meter` and its `/styles.css` subpath in your bundler, or serve the installed files unchanged. For the umbrella release tarball, use its separate release checksum list and import `orbit-loom-ui`.
+
+## Option B · authenticated GitHub Packages
+
+Route only this scope to GitHub by adding `@brajesh31-dev:registry=https://npm.pkg.github.com` to your project’s `.npmrc`. [Authenticate with a read-only packages credential](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry#authenticating-to-the-github-packages-registry) before installing; never commit tokens.
+
+```sh
+npm install @brajesh31-dev/orbit-loom-ui@1.3.0
+# Or one component instead:
+npm install @brajesh31-dev/orbit-loom-ui-orbit-meter@1.0.0
+```
+
+The scoped umbrella import is `@brajesh31-dev/orbit-loom-ui`; the independent Meter import is `@brajesh31-dev/orbit-loom-ui-orbit-meter`. Fetching or importing `/orbit-meter` from an umbrella does not make it a separate package. The [stable component publish job](https://github.com/brajesh31-dev/orbit-loom-ui/actions/runs/49224305682) verified the independent packages.
+
+## Keep earlier imports working
+
+| Earlier path | Canonical entry |
 | --- | --- |
-| Standalone demo | Top-level folder route, e.g. `/Orbit-Loom-UI/orbit-switch/`, with its own local script and stylesheet |
-| Local scoped npm-format package | Install the exact generated tarball using an offline npm command. A verified Pages build also includes the generated tarballs and checksum map under `/downloads/components/` |
-| Umbrella package or subpath | One installation containing all seven folders; importing a subpath does not split the installation |
-| Public npm or GitHub Packages | Separate registries; a tarball pack or Pages deploy does not imply either is published |
+| `orbit-loom-ui` or Pages `/src/orbit-loom.js` | `orbit-loom.js`; original six classes, helper exports and registry API |
+| `orbit-loom-ui/styles.css` or Pages `/src/orbit-loom.css` | `styles.css`; umbrella stylesheet |
+| `orbit-loom-ui/tether` or Pages `/src/loom-tether.js` | `loom-tether/index.js`; only the Tether Field |
+| Root Pages gallery | Unchanged |
 
-## Compatibility retained
-
-| Existing route or export | New target |
-| --- | --- |
-| `orbit-loom-ui` and raw browser `/src/orbit-loom.js` on Pages | `orbit-loom.js`; registers the original six and preserves their classes, helper exports and registry API |
-| `orbit-loom-ui/styles.css` and raw browser `/src/orbit-loom.css` on Pages | `styles.css`; includes each control stylesheet |
-| `orbit-loom-ui/tether` and raw browser `/src/loom-tether.js` on Pages | `loom-tether/index.js`; registers only Tether Field |
-| Root Pages gallery | Still at `/Orbit-Loom-UI/` |
-
-The Pages builder emits thin `/src/` forwarding files during deployment; there is no checked-in root `src/` directory. Paths already pinned to earlier Git tags remain unchanged; the new virtual routes apply only to Pages deployments. Component packages expose `.`, `./styles.css`, and `./demo` and never install or register another component. Named registration is tested after loading each installed tarball in a fresh process and each standalone module in a fresh browser document.
+The Pages builder writes thin compatibility files to the output directory only; no canonical `src/` directory exists in the checkout. Source links pinned to old tags stay immutable. Standalone packages expose `.`, `./styles.css`, and `./demo` (HTML). Browsers must serve ES modules over HTTP rather than expecting `file://` module imports to work.
