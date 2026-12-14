@@ -33,4 +33,4 @@ if(fs.existsSync("component-dist/index.json")){
  }
  for(const f of ["index.json","SHA256SUMS"])fs.copyFileSync(path.join("component-dist",f),path.join(downloads,f));
 }
-console.log("Built Pages gallery, seven standalone routes, and forwarders for legacy /src/ URLs.");
+console.log("Built Pages gallery, standalone component routes, and forwarders for legacy /src/ URLs.");
