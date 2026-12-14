@@ -29,6 +29,13 @@ frame.onload=async()=>{
   assert(d.querySelector('thread-notice').dataset.dock==='retrieve','dismiss retrieves capsule');
   await w.customElements.whenDefined('loom-tether');
   const tether=d.querySelector('loom-tether'), handle=tether.querySelector('.loom-tether-handle');
+  // Drive the real component's frame callbacks on a fixed clock in this headless fixture.
+  // Chrome's dump-dom virtual time can otherwise run wall-time timers without enough paint frames.
+  let nextFrame=0;
+  const pendingFrames=new Map();
+  const requestFrame=w.requestAnimationFrame.bind(w),cancelFrame=w.cancelAnimationFrame.bind(w);
+  w.requestAnimationFrame=callback=>{const id=++nextFrame;pendingFrames.set(id,callback);return id;};
+  w.cancelAnimationFrame=id=>pendingFrames.delete(id);
   let outcome; tether.addEventListener('loom-tether',event=>{outcome=event.detail;});
   handle.focus();
   handle.dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));handle.click();
@@ -45,11 +52,12 @@ frame.onload=async()=>{
   assert(outcome.outcome==='miss'&&outcome.station==='echo','out-of-range pointer release returns to the active relay');
   pointer('pointerdown',316,206);pointer('pointermove',326,81);pointer('pointerup',326,81);
   assert(outcome.station==='lumen'&&outcome.source==='pointer','pointer release locks the nearby station');
-  await new Promise((resolve,reject)=>{
-    const start=w.performance.now();
-    const check=()=>{if(tether.querySelector('.loom-tether-console').dataset.beat==='confirmed')return resolve();if(w.performance.now()-start>3500)return reject(new Error('relay never confirmed arrival'));w.requestAnimationFrame(check)};
-    check();
-  });
+  for(let t=16.7;t<3400&&pendingFrames.size;t+=16.7){
+    const callbacks=[...pendingFrames.values()];pendingFrames.clear();
+    for(const callback of callbacks)callback(t);
+  }
+  w.requestAnimationFrame=requestFrame;w.cancelAnimationFrame=cancelFrame;
+  assert(tether.querySelector('.loom-tether-console').dataset.beat==='confirmed','relay confirmed arrival after simulated physical frames');
   assert(tether.querySelector('.loom-tether-packet').getAttribute('d')===tether.querySelector('.loom-tether-line').getAttribute('d'),'confirmation travels along the drawn tether');
   frame.style.width='375px';
   await new Promise(r=>setTimeout(r,100));
