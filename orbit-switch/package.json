@@ -1,0 +1,37 @@
+{
+  "name": "@brajesh31-dev/orbit-loom-ui-orbit-switch",
+  "version": "1.0.0",
+  "description": "Track a brass carrier against the rail, then snap the shutters open to expose current.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./styles.css": "./styles.css",
+    "./demo": "./index.html"
+  },
+  "files": [
+    "index.js",
+    "styles.css",
+    "index.html",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "./index.js",
+    "./styles.css"
+  ],
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/Orbit-Loom-UI.git",
+    "directory": "orbit-switch"
+  },
+  "keywords": [
+    "orbit-loom-ui",
+    "web-components",
+    "animation",
+    "accessibility",
+    "orbit-switch"
+  ]
+}
