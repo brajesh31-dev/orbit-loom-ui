@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="title description">
+<title id="title">Orbit Loom UI</title>
+<desc id="description">A navy astronomical instrument panel where two brass sight lines cross graduated rings under an orbiting moon.</desc>
+<defs>
+  <linearGradient id="panel" x2="1" y2="1"><stop stop-color="#091423"/><stop offset="1" stop-color="#16283c"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#74d4db" stop-opacity=".28"/><stop offset="1" stop-color="#74d4db" stop-opacity="0"/></radialGradient>
+  <linearGradient id="brass" x2="1" y2="1"><stop stop-color="#faf0c7"/><stop offset=".47" stop-color="#e5b474"/><stop offset="1" stop-color="#875045"/></linearGradient>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#7a9eb9" stroke-opacity=".12"/></pattern>
+  <path id="tick" d="M0 -146v8" stroke="#9ab4c4"/>
+  <g id="quadrant"><use href="#tick"/><use href="#tick" transform="rotate(15)"/><use href="#tick" transform="rotate(30)"/><use href="#tick" transform="rotate(45)"/><use href="#tick" transform="rotate(60)"/><use href="#tick" transform="rotate(75)"/></g>
+</defs>
+<rect width="1200" height="420" rx="24" fill="url(#panel)"/>
+<rect x="18" y="18" width="1164" height="384" rx="15" fill="url(#grid)" stroke="#6e8da1" stroke-opacity=".45"/>
+<path d="M48 50h48m-48 0v24m1104-24h-48m48 0v24M48 370h48m-48 0v-24m1104 24h-48m48 0v-24" fill="none" stroke="#c0a579" stroke-opacity=".85"/>
+<g fill="#c8dce7" font-family="ui-monospace,monospace" font-size="16" letter-spacing="3"><text x="75" y="115">FIELD NOTES / VOL. 01</text><text x="78" y="328">BEARINGS · TETHERS · ALIGNMENT</text></g>
+<text x="72" y="213" fill="#fff0d9" font-size="73" font-family="Georgia,serif">Orbit Loom</text>
+<text x="78" y="261" fill="#9fe0df" font-size="23" font-family="ui-sans-serif,sans-serif">Eight browser-native instruments</text>
+<g transform="translate(855 210)">
+  <circle r="167" fill="url(#glow)"/>
+  <path d="M-165 0H165M0-162V162" stroke="#416078" stroke-dasharray="3 6"/>
+  <g fill="none" stroke="#66879f"><circle r="150"/><circle r="132"/><circle r="81" stroke-dasharray="2 6"/></g>
+  <use href="#quadrant"/><use href="#quadrant" transform="rotate(90)"/><use href="#quadrant" transform="rotate(180)"/><use href="#quadrant" transform="rotate(270)"/>
+  <ellipse rx="171" ry="57" fill="none" stroke="#6ab8c2" stroke-width="2" transform="rotate(-33)"/>
+  <path d="M-96 78 105-87l-19 2 12 14z" fill="url(#brass)" stroke="#f3dba9" stroke-width="2"/>
+  <path d="M-76 -96 88 109" stroke="#93e7e1" stroke-width="3" stroke-dasharray="9 5"/>
+  <circle r="18" fill="#162a3c" stroke="#eed2a2" stroke-width="3"/><circle r="5" fill="#9ff1e5"/>
+  <g transform="translate(139 -77)"><circle r="26" fill="#102637" stroke="#74b2ba"/><circle r="17" fill="url(#brass)"/><path d="M4-16A17 17 0 0 0 4 16 17 17 0 0 0 4-16" fill="#1d3446"/></g>
+  <g fill="#c8dce7" font-family="ui-monospace,monospace" font-size="13"><text x="-17" y="-112">000°</text><text x="96" y="20">090°</text></g>
+</g>
+</svg>
