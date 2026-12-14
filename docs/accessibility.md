@@ -12,6 +12,8 @@ The machinery visualizes an underlying state; the status, selected value, and re
 | Thread Notice | Activate the trigger, then the Dismiss notice button. | Tap either control. | The live status is announced once. Dismissal returns focus to the trigger. |
 | Tether Field | Use native station buttons, or focus the handle, choose with arrow keys, then Enter/Space. Escape clears the handle preview. | Drag the captured carrier and release in a station, or tap its native button. | A miss or cancelled pointer keeps the prior committed link. The status names the result; animation is never required for confirmation. |
 
+Phase Alignment (source preview) uses separately named native reference and observed range inputs. Keyboard users can adjust either, use the same Lock phase button, and unlock without changing their bearings. The signed arc is decorative; exact values, lock guidance, and threshold changes appear as text and status.
+
 System reduced motion removes decorative travel, pulses, and gallery smooth scrolling without changing the outcome or focus order. It remains possible to drag the Tether Field and immediately confirm a link without a trailing animation. The SVG geometry is not a separate keyboard stop.
 
 ## Check your integration
