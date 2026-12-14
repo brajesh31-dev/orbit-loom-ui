@@ -7,7 +7,7 @@ const out="site", catalog=JSON.parse(fs.readFileSync("component-pack-map.json"))
 const commit=process.env.GITHUB_SHA||null;
 if(commit!==null)assert.match(commit,/^[a-f0-9]{40}$/);
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out);
-for(const f of ["index.html","gallery.css","orbit-loom.js","styles.css","component-pack-map.json"])fs.copyFileSync(f,path.join(out,f));
+for(const f of ["index.html","gallery.css","orbit-loom.js","styles.css","component-pack-map.json","llms.txt","llm.txt"])fs.copyFileSync(f,path.join(out,f));
 for(const {directory} of catalog.components){
  assert.match(directory,/^[a-z][a-z-]+$/);
  fs.mkdirSync(path.join(out,directory));
