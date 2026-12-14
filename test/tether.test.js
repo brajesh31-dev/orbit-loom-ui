@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {LoomTether, nearestStation, springStep, stations} from "../src/loom-tether.js";
+import {LoomTether, nearestStation, springStep, stations} from "../loom-tether/index.js";
 test("station detection uses release position and rejects out-of-range drops",()=>{
  for(const station of stations)assert.equal(nearestStation(station.x,station.y)?.id,station.id);
  assert.equal(nearestStation(16,16),null);
