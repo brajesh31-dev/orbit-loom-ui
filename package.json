@@ -1,0 +1,40 @@
+{
+  "name": "orbit-loom-ui",
+  "version": "1.0.0",
+  "description": "Six constellation-motion web components for semantic browser controls.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "main": "./src/orbit-loom.js",
+  "exports": {
+    ".": "./src/orbit-loom.js",
+    "./styles.css": "./src/orbit-loom.css"
+  },
+  "files": [
+    "src",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": [
+    "./src/orbit-loom.js",
+    "./src/orbit-loom.css"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/orbit-loom.js && npm test",
+    "test:browser": "bash scripts/check-browser.sh"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "web-components",
+    "ui",
+    "css",
+    "motion",
+    "accessible",
+    "constellation"
+  ]
+}

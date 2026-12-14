@@ -1,0 +1,21 @@
+# Component API
+
+All attributes are read when the custom element first mounts. Add event listeners to the elements or delegate from any container. Each custom event bubbles and crosses shadow boundaries. Component interactions are client-side and do not persist.
+
+| Element | Initial input | Custom event and detail |
+| --- | --- | --- |
+| orbit-switch | `label`, optional boolean `checked` | `loom-toggle`: `{checked: boolean}` |
+| vector-selector | `label`; initial choice Steady | `loom-vector`: `{value: "inward"\|"steady"\|"outward"}` |
+| orbit-meter | `label`, numeric `value` (defaults to 42, clamped to 0–100) | `loom-meter`: `{value: number}` |
+| beacon-disclosure | `label`, optional `open`, child content | `loom-beacon`: `{open: boolean}` |
+| tether-tabs | optional `label`; immediate children with `data-tab="Title"` | `loom-tab`: `{index: number, label: string}` |
+| thread-notice | `label`, optional `message` | `loom-notice`: `{open: boolean}` |
+
+```js
+document.querySelector('orbit-meter').addEventListener('loom-meter', ({detail}) => {
+  console.info(detail.value);
+});
+```
+
+Visual tokens: `--loom-paper`, `--loom-line`, `--loom-text`, `--loom-soft`, `--loom-aqua`, `--loom-lilac`, and `--loom-spring`. Override at the container or component level. These components use light DOM and can inherit styles; avoid globally styling native buttons when you need exact kit visuals.
+

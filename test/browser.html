@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Orbit Loom browser checks</title></head><body data-result="pending"><p id="result"></p><script>
+const assert=(value,description)=>{if(!value)throw new Error(description)};
+const frame=document.createElement('iframe');
+frame.style.width='1024px';frame.style.height='700px';
+frame.onload=async()=>{
+ try {
+  const w=frame.contentWindow,d=frame.contentDocument;
+  await w.customElements.whenDefined('thread-notice');
+  let button=d.querySelector('[role=switch]'),toggles=0;
+  d.querySelector('orbit-switch').addEventListener('loom-toggle',e=>{toggles++;assert(e.detail.checked===(toggles===1),'switch event detail')});
+  button.click();assert(button.getAttribute('aria-checked')==='true','switch on');button.click();assert(button.getAttribute('aria-checked')==='false'&&toggles===2,'switch off');
+  const radios=d.querySelectorAll('vector-selector input');radios[2].click();assert(radios[2].checked&&!radios[1].checked,'exclusive native radios');
+  const range=d.querySelector('orbit-meter input');range.value='81';range.dispatchEvent(new w.Event('input',{bubbles:true}));assert(d.querySelector('orbit-meter output').value==='81%','meter output');
+  d.querySelector('summary').click();assert(d.querySelector('details').open,'beacon disclosure');
+  const tabs=d.querySelectorAll('[role=tab]');tabs[0].focus();tabs[0].dispatchEvent(new w.KeyboardEvent('keydown',{key:'End',bubbles:true}));assert(tabs[2]===d.activeElement&&tabs[2].getAttribute('aria-selected')==='true','tab End and focus');assert(!d.getElementById(tabs[2].getAttribute('aria-controls')).hidden,'active panel is visible');
+  const notice=d.querySelector('.notice-trigger');notice.click();assert(d.querySelector('[role=status]').textContent==='Thread secured.'&&!d.querySelector('.notice-stack').hidden,'status live region shows correct message');
+  d.querySelector('.notice-close').click();assert(d.querySelector('.notice-stack').hidden&&d.activeElement===notice,'dismiss hides notice and returns focus');
+  frame.style.width='375px';
+  await new Promise(r=>setTimeout(r,100));
+  assert(d.documentElement.scrollWidth<=d.documentElement.clientWidth,'375px gallery does not scroll sideways');
+  if(new URL(location.href).searchParams.get('motion')==='reduced'){
+    assert(w.matchMedia('(prefers-reduced-motion: reduce)').matches,'reduced motion preference enabled');
+    assert(w.getComputedStyle(d.querySelector('.orbit-track i')).transitionDuration==='0s','reduced motion removes switch transition')
+  }
+  document.body.dataset.result='pass';document.querySelector('#result').textContent='PASS: six component interactions, keyboard focus and 375px layout.';
+ }catch(e){document.body.dataset.result='fail';document.querySelector('#result').textContent=e.message}
+};
+frame.src='../index.html';document.body.append(frame);
+</script></body></html>
