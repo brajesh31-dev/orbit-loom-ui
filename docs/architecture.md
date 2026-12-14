@@ -14,7 +14,7 @@ Pages build               →  gallery, standalone routes, data, legacy aliases
 
 Individual modules use the platform custom element registry and guard against duplicate definitions. Importing one component in a fresh document registers one tag. Importing the umbrella still registers the six original controls; optional tools like Tether Field import separately. The independent package separates both installed bytes and registrations. An umbrella subpath only separates the registrations.
 
-Each folder is the source of truth for its geometry, styles and behavior. The Observatory’s original six and flagship render into the light DOM and accept declared theme tokens from their surroundings. Their templates use static markup or `textContent` for labels and notices. Browser entry points do not call a service or require credentials.
+Each folder is the source of truth for its geometry, styles and behavior. The Observatory’s original six and flagship render into the light DOM and accept declared theme tokens from their surroundings. Phase Alignment uses an isolated shadow root so that each instance owns its native range IDs and styles. Their templates use static markup or `textContent` for labels and notices. Browser entry points do not call a service or require credentials.
 
 ## A single committed state, multiple visual layers
 
