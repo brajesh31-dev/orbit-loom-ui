@@ -19,9 +19,14 @@ jobs:
           node-version: '24'
       - run: npm run check
       - run: npm pack --dry-run --ignore-scripts
-      - run: npm run test:browser
-      - run: mkdir -p site/src && cp index.html gallery.css site/ && cp src/* site/src/ && touch site/.nojekyll
-      - run: printf '{"commit":"%s"}\n' "$GITHUB_SHA" > site/version.json
+      - run: npm run pack:components
+      - run: npm run build:pages
+      - run: npm install --prefix "$RUNNER_TEMP/orbit-browser" --no-audit --no-fund playwright-core@1.62.1
+      - run: |
+          export ORBIT_PLAYWRIGHT_PATH="$RUNNER_TEMP/orbit-browser/node_modules/playwright-core"
+          export BROWSER_BIN="$(command -v google-chrome || command -v chromium)"
+          npm run test:components:browser
+      - run: node -e 'const fs=require("node:fs"),a=require("node:assert/strict");a.equal(JSON.parse(fs.readFileSync("site/version.json","utf8")).commit,process.env.GITHUB_SHA)'
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
@@ -39,4 +44,3 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deployment
-
