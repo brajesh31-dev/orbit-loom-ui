@@ -1,9 +1,13 @@
 # Orbit Loom UI
 
-> Seven independent observatory-inspired native Web Components by Brajesh Kumar, MIT.
+> Original Observatory Web Components by Brajesh Kumar, MIT licensed.
 
-- [Gallery](https://brajesh31-dev.github.io/orbit-loom-ui/)
-- [Component contracts](https://github.com/brajesh31-dev/orbit-loom-ui/blob/main/docs/components.md)
+- [Live Observatory and standalone demo links](https://brajesh31-dev.github.io/orbit-loom-ui/)
+- [Release v1.3.0](https://github.com/brajesh31-dev/orbit-loom-ui/releases/tag/v1.3.0)
+- [Independent component downloads and checksums](https://brajesh31-dev.github.io/orbit-loom-ui/downloads/components/index.json)
+- [Repository documentation](https://github.com/brajesh31-dev/orbit-loom-ui/tree/main/docs)
 - [Distribution](https://github.com/brajesh31-dev/orbit-loom-ui/blob/main/docs/distribution.md)
-- [Materials](https://github.com/brajesh31-dev/orbit-loom-ui/blob/main/docs/materials.md)
-- [Tether demo](https://brajesh31-dev.github.io/orbit-loom-ui/loom-tether/)
+- [Architecture](https://github.com/brajesh31-dev/orbit-loom-ui/blob/main/docs/architecture.md)
+- [Keyboard, pointer and reduced motion](https://github.com/brajesh31-dev/orbit-loom-ui/blob/main/docs/accessibility.md)
+
+Independent packages each define one element. An umbrella subpath is not a separate package install. GitHub Packages and public npm are distinct.
