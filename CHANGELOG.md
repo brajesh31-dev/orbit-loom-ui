@@ -1,10 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.4.0
 
-- Stage an independently installable Phase Alignment instrument with native range inputs, shortest-signed-angle readouts, and a tolerance-gated lock.
+- Add an independently installable Phase Alignment instrument with native range inputs, shortest-signed-angle readouts, and a tolerance-gated lock.
 
-## Unreleased
+## 1.3.0
 
 - Moved all seven Observatory controls into independent component folders with native module entry, component-only stylesheet, demo, documentation, and scoped npm-format manifest.
 - Preserved the umbrella API and legacy Pages URLs; verified independently installable tarballs with zero cross-registration.
