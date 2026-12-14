@@ -21,7 +21,7 @@ const url=p=>pathToFileURL(path.join(root,p)).href;
    await page.close();
   }
   for(const {slug,tag} of components){
-   const page=await browser.newPage({viewport:{width:375,height:760},reducedMotion:"reduce"});
+   const page=await browser.newPage({viewport:{width:375,height:760},hasTouch:true,reducedMotion:"reduce"});
    page.setDefaultTimeout(6500);page.on("pageerror",error=>errors.push(error.message));
    await page.goto(url("site/"+slug+"/index.html"));
    await page.waitForFunction(tag=>!!customElements.get(tag),tag);
@@ -34,6 +34,16 @@ const url=p=>pathToFileURL(path.join(root,p)).href;
     case "beacon-disclosure": await page.locator("summary").press("Space");assert(await page.locator("details").getAttribute("open")!==null);break;
     case "tether-tabs": await page.getByRole("tab",{name:"Map"}).press("End");assert.equal(await page.getByRole("tab",{name:"Log"}).getAttribute("aria-selected"),"true");break;
     case "thread-notice": await page.getByRole("button",{name:"Secure thread"}).click();assert.match(await page.getByRole("status").textContent(),/Thread secured/);await page.getByRole("button",{name:"Dismiss notice"}).click();assert.equal(await page.locator(".notice-close").isVisible(),false);break;
+    case "phase-alignment": {
+     const root=page.locator(tag), ref=root.getByRole("slider",{name:"Reference bearing"}), obs=root.getByRole("slider",{name:"Observed bearing"});
+     const lock=root.getByRole("button",{name:"Lock phase"});assert.equal(await lock.isEnabled(),false);
+     await ref.press("Home");await obs.press("End");
+     assert.equal(await root.locator("output").textContent(),"−1°");
+     assert.equal(await lock.isEnabled(),true);
+     await lock.press("Space");assert.equal(await ref.isEnabled(),false);assert.match(await root.getByRole("status").textContent(),/Phase locked/);
+     assert.equal(await root.locator(".phase-lamp").evaluate(e=>getComputedStyle(e).animationName),"none");
+     await root.getByRole("button",{name:"Unlock phase"}).press("Space");assert.equal(await ref.isEnabled(),true);assert.equal(await obs.inputValue(),"359");await root.getByRole("button",{name:"Lock phase"}).tap();assert.equal(await obs.isEnabled(),false);break;
+    }
     case "loom-tether": await page.getByRole("button",{name:"Link to Echo"}).click();assert.equal(await page.locator(".loom-tether-console").getAttribute("data-beat"),"confirmed");break;
    }
    await page.close();
@@ -48,6 +58,6 @@ const url=p=>pathToFileURL(path.join(root,p)).href;
   assert.deepEqual(aliases.slice(0,4),[6,"function","function","function"]);
   assert.match(aliases[4]??fs.readFileSync("site/src/orbit-loom.css","utf8"),/\.\.\/styles\.css/);
   assert.deepEqual(errors,[]);
-  console.log("Gallery fixture in normal and reduced motion; all seven lone registries at 375px; keyboard/pointer actions and live-build legacy URLs verified.");
+  console.log("Gallery fixture in normal and reduced motion; "+components.length+" isolated registries at 375px; keyboard, touch, and live-build legacy URLs verified.");
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
