@@ -21,6 +21,7 @@ jobs:
       - run: npm pack --dry-run --ignore-scripts
       - run: npm run test:browser
       - run: mkdir -p site/src && cp index.html gallery.css site/ && cp src/* site/src/ && touch site/.nojekyll
+      - run: printf '{"commit":"%s"}\n' "$GITHUB_SHA" > site/version.json
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
