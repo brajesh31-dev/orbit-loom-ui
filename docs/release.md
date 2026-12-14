@@ -6,3 +6,4 @@
 4. Build the package with `npm pack --ignore-scripts`; optionally include it in a GitHub release alongside its SHA-256 checksum. Install the resulting tarball into an isolated consumer before announcing it.
 5. Public registry publication is separate. Report only channels that are actually verified.
 
+Before a modular distribution, run `npm run pack:components` and verify the checksum list in `component-dist/SHA256SUMS`. Do not overwrite a prior version or claim registry delivery on the strength of a local build. Pages builds generate legacy `/src/` forwarders; verify the live marker and the standalone routes against the intended commit.
