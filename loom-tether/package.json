@@ -1,0 +1,37 @@
+{
+  "name": "@brajesh31-dev/orbit-loom-ui-loom-tether",
+  "version": "1.0.0",
+  "description": "Stretch the cable, arm a constellation junction, and dock to transmit a signal along it.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./styles.css": "./styles.css",
+    "./demo": "./index.html"
+  },
+  "files": [
+    "index.js",
+    "styles.css",
+    "index.html",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "./index.js",
+    "./styles.css"
+  ],
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/Orbit-Loom-UI.git",
+    "directory": "loom-tether"
+  },
+  "keywords": [
+    "orbit-loom-ui",
+    "web-components",
+    "animation",
+    "accessibility",
+    "loom-tether"
+  ]
+}
