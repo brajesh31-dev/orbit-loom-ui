@@ -1,8 +1,8 @@
 # Component API
 
-The flagship Tether Field is registered separately via `import 'orbit-loom-ui/tether'` (or load `src/loom-tether.js` directly).
+The flagship Tether Field is registered separately via `import 'orbit-loom-ui/tether'` (or load `loom-tether/index.js` directly).
 
-All attributes are read when the custom element first mounts. Add event listeners to the elements or delegate from any container. Each custom event bubbles and crosses shadow boundaries. Component interactions are client-side and do not persist.
+All attributes are read when the custom element first mounts. Add event listeners to the elements or delegate from any container. Each custom event bubbles and crosses shadow boundaries. Component interactions are client-side and do not persist. An individual browser folder or scoped install registers only its own element; see [distribution](distribution.md).
 
 | Element | Initial input | Custom event and detail |
 | --- | --- | --- |
