@@ -18,3 +18,27 @@ tether-tabs [role=tablist]{display:flex;flex-wrap:wrap;gap:.3rem;padding-bottom:
 
 .loom-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 
+
+/* Tether Field: a direct-manipulation component with a complete reduced-motion path. */
+loom-tether{display:block;min-width:0;color:#eff3ff;font:500 1rem/1.55 system-ui}
+.loom-tether-console{background:radial-gradient(ellipse at 50% 55%,#253254 0%,#141d32 62%,#101929 100%);border:1px solid #5b6b92;border-radius:14px;overflow:hidden;box-shadow:0 25px 64px #070a137a}
+.loom-tether-heading{color:#c2f6e5;font:700 .76rem/1.4 ui-monospace,monospace;letter-spacing:.12em;display:flex;justify-content:space-between;gap:.7rem;padding:.75rem .9rem;border-bottom:1px solid #425273}
+.loom-tether-heading span:last-child{color:#b9c7eb}
+.loom-tether-field{width:100%;aspect-ratio:11/7;position:relative;background-image:radial-gradient(#83a0d55c 1px,transparent 1px);background-size:13px 13px;user-select:none}
+.loom-tether-field .loom-tether-map{position:absolute;inset:0;width:100%;height:100%;filter:none;max-height:none;pointer-events:none;display:block}
+.loom-tether-guides{stroke:#6d81ba;stroke-width:1;opacity:.6;stroke-dasharray:3 7}.loom-tether-stars{stroke:#a8b9ec;stroke-width:1.35;opacity:.7}
+.loom-tether-line,.loom-tether-trail{fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.loom-tether-line{stroke:#c2f6e5;stroke-width:2;opacity:.76;filter:drop-shadow(0 0 5px #82eeddbf)}.loom-tether-trail{stroke:#b29eff;stroke-width:5;opacity:.53;filter:drop-shadow(0 0 8px #ae96ff)}.loom-tether-home{fill:#101929;stroke:#7b9ac6;stroke-width:2}
+.loom-tether-stations text{font:700 16px ui-monospace,monospace;letter-spacing:.035em;fill:#e6eaff;paint-order:stroke;stroke:#141d32;stroke-width:4;stroke-linejoin:round}.loom-tether-stations .station-area{fill:#697eaf19;stroke:#697eaf7d;stroke-width:1;stroke-dasharray:3 6}.loom-tether-stations .station-ring{fill:#232d4a;stroke:#92a6d2;stroke-width:1.4}.loom-tether-stations .station-star{fill:#acbaf1;transition:fill .15s}
+.loom-tether-stations [data-station=vesper]{--station:#dac3ff}.loom-tether-stations [data-station=lumen]{--station:#ffe498}.loom-tether-stations [data-station=echo]{--station:#9df6dc}
+.loom-tether-stations .ready .station-area{fill:#b5fbea35;stroke:var(--station);stroke-width:2}.loom-tether-stations .ready .station-star{fill:var(--station)}.loom-tether-stations .ready text{fill:var(--station)}
+.loom-tether-handle{position:absolute;z-index:2;left:29.318%;top:76.429%;transform:translate(-50%,-50%);border:0;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;padding:0;background:transparent;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+.loom-tether-handle span{display:block;width:25px;height:25px;border-radius:50%;background:radial-gradient(circle at 37% 35%,#fff 0,#e6fff7 19%,#9ef4d7 32%,#7089ff 68%,#3b4f86 100%);border:1px solid #baf9df;box-shadow:0 0 0 5px #a6f6e42e,0 0 24px #93f5e4a6;transition:transform .28s cubic-bezier(.2,.85,.31,1.28)}
+.loom-tether-console[data-mode=drag] .loom-tether-handle{cursor:grabbing}.loom-tether-console[data-mode=drag] .loom-tether-handle span{transform:scale(1.22)}
+.loom-tether-console[data-mode=miss] .loom-tether-line{stroke:#ffcba5}.loom-tether-console[data-link=vesper]{--pulse:#dac3ff}.loom-tether-console[data-link=lumen]{--pulse:#ffe498}.loom-tether-console[data-link=echo]{--pulse:#9df6dc}
+.loom-tether-pulse circle{fill:none;stroke:var(--pulse,#9df6dc);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}.loom-tether-pulse.firing circle:first-child{animation:loom-relay-wave .65s cubic-bezier(.13,.65,.34,1) both}.loom-tether-console[data-link=lumen] .loom-tether-pulse.firing circle:nth-child(2){animation:loom-relay-halo .88s ease-out both}.loom-tether-console[data-link=echo] .loom-tether-pulse.firing circle:nth-child(2){animation:loom-relay-wave .7s .13s ease-out both}.loom-tether-console[data-link=echo] .loom-tether-pulse.firing circle:nth-child(3){animation:loom-relay-wave .66s .27s ease-out both}
+.loom-tether-footer{padding:.65rem .8rem .8rem;border-top:1px solid #425273;background:#1016269c}.loom-tether-status{min-height:2.9em;margin:0 0 .35rem;color:#dbe5ff;font-size:.89rem;line-height:1.45}.loom-tether-choices{display:flex;flex-wrap:wrap;gap:.5rem}
+.loom-tether-choices button{min-height:44px;border:1px solid #6474a0;background:#243150;color:#f4f1ff;font:inherit;font-size:.91rem;border-radius:5px;padding:.4rem .65rem;cursor:pointer}.loom-tether-choices button[aria-pressed=true]{color:#101727;background:var(--pulse,#bdfce6);border-color:var(--pulse,#bdfce6)}
+.loom-tether-console button:focus-visible{outline:3px solid #bdfce6;outline-offset:3px}
+@keyframes loom-relay-wave{0%{opacity:.95;transform:scale(.85)}100%{opacity:0;transform:scale(2.28)}}
+@keyframes loom-relay-halo{0%{opacity:0;transform:scale(1.55)}32%{opacity:.84;transform:scale(1.05)}100%{opacity:0;transform:scale(.85)}}
+@media(prefers-reduced-motion:reduce){loom-tether *,loom-tether *:before,loom-tether *:after{animation:none!important;transition:none!important}}
