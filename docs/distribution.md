@@ -7,7 +7,7 @@ Each top-level component directory is canonical and contains its own module, sty
 | Standalone files | [Gallery](https://brajesh31-dev.github.io/orbit-loom-ui/) and the component directory | One module and its stylesheet; the adjacent HTML is a demo |
 | Independent npm-format archives | [Pages download manifest](https://brajesh31-dev.github.io/orbit-loom-ui/downloads/components/index.json) and [checksum list](https://brajesh31-dev.github.io/orbit-loom-ui/downloads/components/SHA256SUMS) | Exactly the scoped component you select |
 | Umbrella GitHub Release | [v1.3.0 assets](https://github.com/brajesh31-dev/orbit-loom-ui/releases/tag/v1.3.0) | The unscoped `orbit-loom-ui` archive containing the original suite and subpaths |
-| GitHub Packages | [Umbrella package](https://github.com/users/brajesh31-dev/packages/npm/package/orbit-loom-ui) and scoped independent packages | Published versions via authenticated GitHub npm registry |
+| GitHub Packages | [Umbrella package](https://github.com/users/brajesh31-dev/packages/npm/package/orbit-loom-ui) | The verified scoped umbrella via authenticated GitHub npm registry |
 | Public npm and npm-backed CDNs | Not asserted here | A GitHub release, GitHub Package, or offline archive is not npmjs.com publication |
 
 ## Option A · local or downloaded archive
@@ -29,11 +29,9 @@ Route only this scope to GitHub by adding `@brajesh31-dev:registry=https://npm.p
 
 ```sh
 npm install @brajesh31-dev/orbit-loom-ui@1.3.0
-# Or one component instead:
-npm install @brajesh31-dev/orbit-loom-ui-orbit-meter@1.0.0
 ```
 
-The scoped umbrella import is `@brajesh31-dev/orbit-loom-ui`; the independent Meter import is `@brajesh31-dev/orbit-loom-ui-orbit-meter`. Fetching or importing `/orbit-meter` from an umbrella does not make it a separate package. The [stable component publish job](https://github.com/brajesh31-dev/orbit-loom-ui/actions/runs/49224305682) verified the independent packages.
+The scoped umbrella import is `@brajesh31-dev/orbit-loom-ui`. Fetching or importing `/orbit-meter` from that umbrella does not make it a separate package. The [stable umbrella registry check](https://github.com/brajesh31-dev/orbit-loom-ui/actions/runs/49220679121) verified an authenticated install. Independent registry publication is unverified: the [tagged component job](https://github.com/brajesh31-dev/orbit-loom-ui/actions/runs/49220679030) verified all seven local packs but failed when publishing them. Use the checksummed Pages tarballs for independent installation.
 
 ## Keep earlier imports working
 
