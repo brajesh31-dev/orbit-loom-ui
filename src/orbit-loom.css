@@ -42,3 +42,69 @@ loom-tether{display:block;min-width:0;color:#eff3ff;font:500 1rem/1.55 system-ui
 @keyframes loom-relay-wave{0%{opacity:.95;transform:scale(.85)}100%{opacity:0;transform:scale(2.28)}}
 @keyframes loom-relay-halo{0%{opacity:0;transform:scale(1.55)}32%{opacity:.84;transform:scale(1.05)}100%{opacity:0;transform:scale(.85)}}
 @media(prefers-reduced-motion:reduce){loom-tether *,loom-tether *:before,loom-tether *:after{animation:none!important;transition:none!important}}
+
+/* OBSERVATORY MATERIAL SYSTEM: graphite cases, copper contacts, smoked optical glass. */
+:where(orbit-switch,vector-selector,orbit-meter,beacon-disclosure,tether-tabs,thread-notice){--loom-alloy:#d5b184;--loom-trim:#7386ac;--loom-brass:#f3c992;--loom-glass:#102a45;--loom-ice:#99fff1}
+:where(orbit-switch,vector-selector,orbit-meter,beacon-disclosure,tether-tabs,thread-notice) .loom-sr{position:absolute}
+/* 01 — Relay. Physical lever crosses contact rail before the shutters expose the bus. */
+.orbit-switch-control{flex-wrap:wrap;padding:.65rem;gap:.45rem;justify-content:center;width:100%;border-color:#546480;background:linear-gradient(#263650,#151c2e 32%,#121927);box-shadow:inset 0 1px #91a3b050,0 3px #0b111c;touch-action:pan-y}
+.orbit-track{--lever:0;position:relative;width:min(100%,156px);height:47px;display:block;overflow:hidden;border-radius:8px;border:1px solid #687b9d;background:radial-gradient(ellipse at 50% 55%,#25435f,#0d1d30 70%);isolation:isolate}
+.orbit-track:after{inset:22px 8px auto 10px;border:0;height:3px;border-radius:2px;background:linear-gradient(#d5b184,#58412f);z-index:1}
+.relay-track-grid{position:absolute;inset:2px;background:repeating-linear-gradient(90deg,transparent 0 10px,#88b2c12a 10px 11px);mask-image:linear-gradient(#0009,#0000 30%,#0000 66%,#0009)}
+.relay-window{position:absolute;inset:7px 27px 7px 65px;display:flex;align-items:center;gap:5px;color:var(--loom-ice);filter:drop-shadow(0 0 4px #70f5db);opacity:0;transition:opacity .15s .19s}
+.relay-window b{width:32px;height:2px;position:absolute;background:currentColor;transform:translateY(-7px)}.relay-window b:nth-child(2){transform:none}.relay-window b:nth-child(3){transform:translateY(7px)}
+.relay-shutter{position:absolute;z-index:2;right:18px;height:13px;width:44px;border:1px solid #8697aa;background:repeating-linear-gradient(115deg,#1e3048 0 4px,#354b64 4px 6px);transition:transform .28s cubic-bezier(.39,.06,.21,1) .1s;box-shadow:0 2px 3px #070e17a0}
+.relay-shutter-a{top:10px;border-radius:4px 4px 0 0}.relay-shutter-b{bottom:10px;border-radius:0 0 4px 4px}.orbit-switch-control[aria-checked=true] .relay-shutter-a{transform:translateY(-9px) rotate(-9deg)}.orbit-switch-control[aria-checked=true] .relay-shutter-b{transform:translateY(9px) rotate(9deg)}
+.orbit-switch-control[aria-checked=true] .relay-window{opacity:1}.orbit-switch-control[aria-checked=true] .relay-window b{animation:relay-current .48s .18s both}.orbit-switch-control[aria-checked=true] .relay-window b:nth-child(2){animation-delay:.23s}.orbit-switch-control[aria-checked=true] .relay-window b:nth-child(3){animation-delay:.28s}
+.orbit-track i,.orbit-switch-control[aria-checked=true] .orbit-track i{width:26px;height:32px;left:9px;top:6px;border-radius:6px;border:1px solid #ffdfac;background:linear-gradient(120deg,#f9e0ac 5%,#987347 23%,#d3ae7b 38%,#6b503d 58%,#e8c59a 87%);transform:translateX(calc(var(--lever)*77px)) rotate(calc(var(--lever)*-8deg));box-shadow:0 3px 6px #040910,inset 0 0 0 2px #10192780;transition:transform .5s var(--loom-spring)}
+.orbit-track i:after{content:"";position:absolute;inset:8px 7px;border-radius:2px;background:repeating-linear-gradient(0deg,#bda77c 0 2px,#564432 2px 4px);box-shadow:inset 0 1px 1px #060d15}
+.orbit-track[data-held] i{transition:none;filter:brightness(1.23)}
+@keyframes relay-current{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
+/* 02 — Vector turret. Independent chart, elevation rim and sprung index hand. */
+.vector-turret{display:block;width:min(100%,230px);height:99px;margin:0 auto .45rem;overflow:visible;--bearing:0deg;--parallax:0px;filter:drop-shadow(0 5px 4px #030b18bc)}
+.turret-bed{fill:#101d2d;stroke:#7187a6;stroke-width:2}.turret-plate{fill:#17344d;stroke:#bc9b72;stroke-width:2}.plate-back{fill:#35425c;stroke:#795d49}
+.etched-plate{transform:translateX(var(--parallax));transition:transform .22s ease-out}.etched-plate path{fill:none;stroke:#8cbce0;stroke-dasharray:1 3;stroke-linecap:round}.etched-plate circle{fill:#edcd99}
+.turret-pointer{transform-origin:98px 43px;transform:rotate(var(--bearing));transition:transform .66s cubic-bezier(.22,1.1,.28,1.23)}.turret-pointer path{fill:#e8ba81;stroke:#f9e5b9;stroke-width:1.5}.turret-pointer circle{fill:#122434;stroke:#e5b781}.turret-pointer .turret-lamp{fill:#a8eee0;stroke:none}
+vector-selector[data-vector=inward] .turret-lamp{fill:#e9a0ff}vector-selector[data-vector=outward] .turret-lamp{fill:#ffd298}.vectors label{flex:1}.vectors span{min-width:0;padding-inline:.45rem}.vectors input:checked+span{background:#3a3443;box-shadow:0 3px 0 #e4b882;border-color:#c2a277}
+/* 03 — Optical transit. The occluding moon crosses an illuminated, etched solar disk. */
+.meter-ring{width:124px;aspect-ratio:124/106;margin:.15rem auto;overflow:visible}.meter-ring svg{transform:none;stroke:none}.meter-ring .meter-case{fill:#182937;stroke:#7a88a0;stroke-width:1.6}.meter-ring-edge{fill:#091827;stroke:#655341;stroke-width:2}.meter-ticks{stroke:#a8c9d7;stroke-width:1.3;stroke-dasharray:.45 3.55;opacity:.78}
+.meter-ring .meter-fill{transform:rotate(-90deg);transform-origin:62px 53px;stroke-width:2.8;stroke:#9aede2;stroke-dasharray:var(--meter,42) 100;transition:stroke-dasharray .3s ease-out}
+.meter-sun{fill:#e9b576;filter:drop-shadow(0 0 4px #ffd49d80);transition:filter .28s,fill .28s}.meter-sunline{stroke:#ffdfae;stroke-width:1.6;opacity:.68}.meter-moon{transform:translateX(var(--transit,27px));transition:transform .26s cubic-bezier(.22,.61,.36,1)}.meter-moon circle{fill:#293954;stroke:#6499bb;stroke-width:1}.meter-moon .meter-crater{fill:#172639;stroke:#546784;stroke-width:.7}.meter-rim{stroke:#728daa;stroke-width:.7;opacity:.7}
+orbit-meter[data-transit=eclipse] .meter-sun{fill:#ffd991;filter:drop-shadow(0 0 8px #ffc58fb0)}
+/* 04 — Iris. Folded metal blades rotate against a lamp, not a detached content tween. */
+.beacon-optics{flex:none;width:54px;height:54px}.beacon-lens{width:100%;height:100%;display:block;overflow:visible}.beacon-housing{fill:#111d33;stroke:#bda37d;stroke-width:2}.beacon-glass{fill:#1a2c46;stroke:#62758a;stroke-width:2;transition:fill .3s .12s}.beacon-blade{fill:#526783;stroke:#90a4b5;stroke-width:.65;transform-origin:35px 35px;transition:transform .52s cubic-bezier(.34,.64,.17,1),fill .24s}
+.beacon-lens .beacon-light{fill:#7490a8;opacity:.14;transition:opacity .22s .16s}.beacon-halo{fill:none;stroke:#95f7e7;stroke-width:1.8;opacity:0}.beacon-lens .beacon-glass{filter:drop-shadow(0 0 0 #8ff9ed00)}
+details[open] .beacon-blade{transform:rotate(22deg) translateY(-4px);fill:#687d92}details[open] .beacon-lens .beacon-light{fill:#bffff0;opacity:1;animation:none}details[open] .beacon-glass{fill:#1c645f;filter:drop-shadow(0 0 8px #8ff9ed80)}details[open] .beacon-halo{animation:iris-commit .62s .16s both}
+@keyframes iris-commit{0%{opacity:0;stroke-dasharray:1 200}34%{opacity:.88}100%{opacity:.26;stroke-dasharray:150 200}}
+/* 05 — Gimbal. Selected destination tips the actual lens and tensions a separate link. */
+.tab-gimbal{display:block;width:min(100%,224px);height:88px;margin:0 auto .45rem;overflow:visible}.gimbal-rail{fill:#162c41;stroke:#8196a7;stroke-width:2}.gimbal-cross{fill:none;stroke:#acbdcb;stroke-dasharray:2 5;stroke-width:.8}.gimbal-mount>ellipse{fill:#0d1625;stroke:#a68468}.gimbal-mount>path{fill:#4b5361;stroke:#c69b6c}.gimbal-wire{fill:none;stroke:#8df3e1;stroke-width:2;stroke-linecap:round;transform:translateX(var(--wire-shift,0px)) skewX(var(--wire-tension,0deg));transform-origin:106px 24px;transition:transform .69s cubic-bezier(.24,.86,.29,1.31);filter:drop-shadow(0 0 4px #83efdfb0)}
+.gimbal-lens{transform-origin:106px 41px;transform:translateX(var(--gimbal-shift,0px)) rotate(var(--gimbal-angle,0deg));transition:transform .64s cubic-bezier(.16,.84,.28,1.32)}.gimbal-lens ellipse{fill:#776456;stroke:#f1cc98;stroke-width:2.2}.gimbal-lens circle{fill:#173c56;stroke:#e1bf94}.gimbal-lens circle:last-child{fill:#a6ffe4;stroke:none}
+tether-tabs [aria-selected=true]{color:#ffe1b7;border-color:#e8c494;box-shadow:0 4px 0 -2px #e8c494}
+/* 06 — Dispatch. Rail carriage, latch seam and optical dock travel in paced beats. */
+.dispatch-machine{display:block;width:min(100%,225px);height:80px;margin:0 auto .45rem;overflow:visible}.dispatch-bed{fill:#192a3c;stroke:#697c94;stroke-width:1.2}.dispatch-rail{stroke:#c89b71;stroke-width:4;stroke-linecap:round}.dispatch-line{stroke:#fac98f;stroke-width:1.2;stroke-dasharray:2 6}.dispatch-cradle{fill:#49637a;stroke:#a1b9bd;stroke-width:1.2;transition:fill .2s .48s}
+.dispatch-carriage{transform:translateX(0);transition:transform .69s cubic-bezier(.36,.06,.23,1)}.dispatch-carriage path{fill:#2b5966;stroke:#b5e4df;stroke-width:1.2}.dispatch-carriage .dispatch-shell{fill:#677d92;stroke:#e2bf96;transform-origin:15px 36px;transition:transform .27s ease}.dispatch-seam{fill:none!important;stroke:#e6d4b1!important}.dispatch-payload{fill:#79aabe!important}
+thread-notice[data-dock=docked] .dispatch-carriage{transform:translateX(124px)}thread-notice[data-dock=docked] .dispatch-carriage .dispatch-shell{transform:translateY(-5px) rotate(-9deg);transition-delay:.5s}thread-notice[data-dock=docked] .dispatch-cradle{fill:#85ede0}thread-notice[data-dock=docked] .dispatch-payload{animation:dispatch-read .53s .4s both}thread-notice[data-dock=retrieve] .dispatch-carriage{transition-delay:.18s}
+thread-notice[data-dock=docked] .notice-stack{animation:thread-enter .48s .4s var(--loom-spring) backwards}
+@keyframes dispatch-read{0%{fill:#5b8196}45%{fill:#e7fff4}100%{fill:#a5ffdc}}
+@media(prefers-reduced-motion:reduce){:where(orbit-switch,vector-selector,orbit-meter,beacon-disclosure,tether-tabs,thread-notice) *{transition-duration:0s!important;transition-delay:0s!important;animation:none!important} .beacon-lens .beacon-halo{opacity:.26} }
+
+/* Tether Field — reinforced cable, moving jaws and travelling confirmation packet. */
+.loom-tether-base>circle:first-child{fill:#203652;stroke:#ccaa7e;stroke-width:1.5}.loom-tether-base>path{fill:none;stroke:#c6aa88;stroke-width:1;opacity:.55}
+.loom-tether-field .loom-tether-sheath,.loom-tether-field .loom-tether-packet{fill:none;stroke-linecap:round;pointer-events:none}
+.loom-tether-sheath{stroke:#070d19;stroke-width:calc(6px + 2px*var(--tension,0));stroke-opacity:.91}.loom-tether-line{stroke:#adcfdd;stroke-dasharray:2 2}.loom-tether-console[data-beat=hold] .loom-tether-line{stroke:#ffc590;stroke-width:calc(2.2px + 1.25px*var(--tension,0));stroke-dasharray:3 2}.loom-tether-console[data-beat=armed] .loom-tether-line{stroke:#beffdc;stroke-width:3;stroke-dasharray:none}
+.loom-tether-packet{stroke:#eaffdb;stroke-width:4;stroke-dasharray:8 100;stroke-dashoffset:8;opacity:0;filter:drop-shadow(0 0 4px #ccffed)}
+.loom-tether-console[data-beat=confirmed] .loom-tether-packet{animation:relay-packet .55s .03s both}
+.loom-tether-console[data-beat=confirmed] .loom-tether-line{stroke:var(--pulse,#9df6dc);stroke-dasharray:none}
+.loom-tether-console[data-beat=return] .loom-tether-line{stroke:#ffc19a}
+.loom-tether-handle span{position:relative;background:linear-gradient(125deg,#f9d5ae 0 10%,#738c9e 20% 28%,#3b6172 34% 62%,#e2bd8b 72% 92%);border:1px solid #eccb93;box-shadow:inset 0 0 0 2px #152e42,0 0 9px #abdbd58f;transition:transform .25s var(--loom-spring)}
+.loom-tether-handle span i{position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#e9fff8,#80e2d4 35%,#5088a2 67%,#203953);border:1px solid #a6fff58e}
+.loom-tether-console[data-beat=hold] .loom-tether-handle span{transform:scaleX(calc(1.1 + var(--tension,0)*.24)) scaleY(.82) rotate(-9deg)}.loom-tether-console[data-beat=armed] .loom-tether-handle span{transform:scaleX(1.35) scaleY(.78) rotate(9deg);box-shadow:0 0 16px #afffe4,inset 0 0 0 2px #213b53}
+.loom-tether-console[data-beat=confirmed] .loom-tether-handle span{animation:relay-dochit .48s var(--loom-spring) both}
+.station-jaw{fill:#5d6b82;stroke:#dac39c;stroke-width:1;transition:transform .33s var(--loom-spring),fill .24s}
+.ready .station-jaw-left{transform:translateX(-7px) rotate(-6deg)}.ready .station-jaw-right{transform:translateX(7px) rotate(6deg)}.receiving .station-jaw{fill:var(--station);animation:relay-jaw .56s var(--loom-spring) both}.receiving .station-jaw-right{animation-name:relay-jaw-right}
+.loom-tether-console[data-link=vesper] .loom-tether-pulse.firing circle:first-child,.loom-tether-console[data-link=lumen] .loom-tether-pulse.firing circle:first-child,.loom-tether-console[data-link=echo] .loom-tether-pulse.firing circle:first-child{animation-delay:.38s}.loom-tether-console[data-link=lumen] .loom-tether-pulse.firing circle:nth-child(2){animation-delay:.44s}.loom-tether-console[data-link=echo] .loom-tether-pulse.firing circle:nth-child(2){animation-delay:.57s}.loom-tether-console[data-link=echo] .loom-tether-pulse.firing circle:nth-child(3){animation-delay:.72s}
+@keyframes relay-packet{0%{stroke-dashoffset:8;opacity:0}16%{opacity:.96}77%{opacity:1}100%{stroke-dashoffset:-93;opacity:0}}
+@keyframes relay-dochit{0%{transform:scaleX(1.27) scaleY(.73)}50%{transform:scaleX(.91) scaleY(1.13)}100%{transform:none}}
+@keyframes relay-jaw{0%{transform:translateX(-7px)}54%{transform:translateX(2px)}100%{transform:none}}
+@keyframes relay-jaw-right{0%{transform:translateX(7px)}54%{transform:translateX(-2px)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){loom-tether *,loom-tether *:before,loom-tether *:after{transition:none!important;animation:none!important}}
