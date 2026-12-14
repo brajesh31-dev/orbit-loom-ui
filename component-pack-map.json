@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "components": [
+    {
+      "slug": "orbit-switch",
+      "directory": "orbit-switch",
+      "packageName": "@brajesh31-dev/orbit-loom-ui-orbit-switch",
+      "tag": "orbit-switch"
+    },
+    {
+      "slug": "vector-selector",
+      "directory": "vector-selector",
+      "packageName": "@brajesh31-dev/orbit-loom-ui-vector-selector",
+      "tag": "vector-selector"
+    },
+    {
+      "slug": "orbit-meter",
+      "directory": "orbit-meter",
+      "packageName": "@brajesh31-dev/orbit-loom-ui-orbit-meter",
+      "tag": "orbit-meter"
+    },
+    {
+      "slug": "beacon-disclosure",
+      "directory": "beacon-disclosure",
+      "packageName": "@brajesh31-dev/orbit-loom-ui-beacon-disclosure",
+      "tag": "beacon-disclosure"
+    },
+    {
+      "slug": "tether-tabs",
+      "directory": "tether-tabs",
+      "packageName": "@brajesh31-dev/orbit-loom-ui-tether-tabs",
+      "tag": "tether-tabs"
+    },
+    {
+      "slug": "thread-notice",
+      "directory": "thread-notice",
+      "packageName": "@brajesh31-dev/orbit-loom-ui-thread-notice",
+      "tag": "thread-notice"
+    },
+    {
+      "slug": "loom-tether",
+      "directory": "loom-tether",
+      "packageName": "@brajesh31-dev/orbit-loom-ui-loom-tether",
+      "tag": "loom-tether"
+    }
+  ]
+}
