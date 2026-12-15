@@ -1,0 +1,28 @@
+name: Instrument or gallery bug
+description: Report a defect in a standalone control, the gallery, or its installation
+title: "[Bug]: "
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: Instrument, version, and entry point
+      description: Include the name, version or commit, and whether it came from Pages, local files, a tarball, or GitHub Packages.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps, expected result, and observed result
+      description: A tiny HTML example or the affected standalone gallery URL helps. Do not include tokens or private data.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, device, input method, and motion preference
+      placeholder: Chromium on desktop, keyboard only, reduced motion enabled
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Focus, values, or feedback
+      description: If relevant, describe where focus went, which state was announced, and the last value shown before the bug.
