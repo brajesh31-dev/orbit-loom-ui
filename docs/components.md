@@ -22,6 +22,6 @@ document.querySelector('orbit-meter').addEventListener('loom-meter', ({detail}) 
 
 Visual tokens: `--loom-paper`, `--loom-line`, `--loom-text`, `--loom-soft`, `--loom-aqua`, `--loom-lilac`, and `--loom-spring`. Override at the container or component level. These components use light DOM and can inherit styles; avoid globally styling native buttons when you need exact kit visuals.
 
-## Phase Alignment (source preview)
+## Phase Alignment
 
 The optional `phase-alignment/index.js` registers one element and loads its colocated shadow stylesheet. The `reference`, `observed`, and `tolerance` attributes set initial values. `loom-phase` and `loom-phase-lock` both report `{reference, observed, deviation, aligned, locked}` (see [standalone API](../phase-alignment/README.md)). The umbrella root still registers the original six only.
